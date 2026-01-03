@@ -1,0 +1,14 @@
+/* Custom branding and small UI tweaks for GlobeTrotter */
+:root { --primary: #0d6efd; --accent: #20c997; --muted: #6c757d; }
+body { color: #243240; }
+.navbar { background-color: var(--primary); }
+.navbar .navbar-brand span { font-weight: 600; color: #fff; font-size: 1.05rem; }
+.navbar .navbar-brand img { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
+.hero { background-position: center; background-size: cover; border-radius: 12px; }
+.card { transition: transform .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.btn-primary { background-color: var(--primary); border: none; }
+.alert-info { background-color: #e9f5ff; border-color: #cfe9ff; color: #08518a; }
+@media (max-width: 576px) {
+  .hero { padding: 30px 15px; }
+}

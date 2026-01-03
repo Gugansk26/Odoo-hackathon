@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Community Trips</h2>
+<div class="row">
+    {% for trip in trips %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-white"><strong>{{ trip.author.username }}</strong></div>
+            <div class="card-body">
+                <h5 class="card-title">{{ trip.name }}</h5>
+                <p class="text-muted">{{ trip.destination }} • {{ trip.start_date }} - {{ trip.end_date }}</p>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('view_trip', trip_id=trip.id) }}" class="btn btn-outline-primary btn-sm w-100">View Plan</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary">Copy Trip</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

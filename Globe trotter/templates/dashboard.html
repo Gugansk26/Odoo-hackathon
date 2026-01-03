@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center mb-5 p-5 bg-dark text-white rounded">
+    <h1>Where to next, {{ current_user.username }}?</h1>
+    <a href="{{ url_for('create_trip') }}" class="btn btn-lg btn-light mt-3">+ Plan a Trip</a>
+</div>
+
+<h3><i class="fas fa-map-marked-alt"></i> Your Recent Trips</h3>
+<div class="row mt-3">
+    {% for trip in trips %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ trip.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ trip.destination }}</h6>
+                <p class="card-text"><small>{{ trip.start_date }} to {{ trip.end_date }}</small></p>
+                <a href="{{ url_for('view_trip', trip_id=trip.id) }}" class="btn btn-sm btn-outline-primary">View Itinerary</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No trips planned yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
